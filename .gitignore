@@ -1,0 +1,6 @@
+node_modules
+dist
+dhan-tracker.db
+dhan-tracker.db-wal
+dhan-tracker.db-shm
+.env

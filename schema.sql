@@ -1,0 +1,43 @@
+-- Dhan Tracker MySQL Schema (UTF8MB4 for emoji support)
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS common_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  default_price DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+  quantity VARCHAR(100) NOT NULL DEFAULT '',
+  category VARCHAR(100) NOT NULL DEFAULT 'Food',
+  emoji VARCHAR(32) NOT NULL DEFAULT '🛒',
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS expenses (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  item VARCHAR(255) NOT NULL,
+  price DECIMAL(10, 2) NOT NULL,
+  date DATE NOT NULL,
+  quantity VARCHAR(100) NOT NULL DEFAULT '',
+  category VARCHAR(100) NOT NULL DEFAULT 'Food',
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_expenses_date (date),
+  INDEX idx_expenses_category (category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS incomes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  source VARCHAR(255) NOT NULL,
+  type ENUM('salary', 'other') NOT NULL DEFAULT 'salary',
+  amount DECIMAL(12, 2) NOT NULL,
+  date DATE NOT NULL,
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_incomes_date (date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
